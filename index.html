@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solucionario Visual: La Elipse (Verificado)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        canvas {
+            border: 1px solid #94a3b8;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <div class="max-w-4xl mx-auto p-8">
+        <header class="mb-12 text-center border-b pb-8 border-slate-200">
+            <h1 class="text-4xl font-bold text-slate-900 mb-4">Solucionario Visual: La Elipse</h1>
+            <p class="text-lg text-slate-600">Resolución rigurosa con visualización de Ejes, Centros y Focos.</p>
+            <div class="mt-4 flex justify-center gap-4 text-sm font-semibold">
+                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-blue-600 mr-2"></span>Elipse</span>
+                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-red-600 mr-2"></span>Centro
+                    (C)</span>
+                <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-green-600 mr-2"></span>Focos
+                    (F)</span>
+            </div>
+        </header>
+
+        <!-- Ejercicio 1 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 1</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(9x^2 + 4y^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación a la Forma Canónica</h3>
+                <p>Invertimos los coeficientes para hallar los denominadores:</p>
+                <p class="py-2">$$x^2 \cdot 9 + y^2 \cdot 4 = 1 \Rightarrow \frac{x^2}{\frac{1}{9}} +
+                    \frac{y^2}{\frac{1}{4}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis de Elementos</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro \((h, k)\):</strong> \((0,0)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{4} > \frac{1}{9}\). Eje Vertical (bajo \(y\)).</li>
+                    <li><strong>Semiejes:</strong>
+                        <ul class="pl-6 mt-1">
+                            <li>\(a = \sqrt{1/4} = 0.5\) (Vertical)</li>
+                            <li>\(b = \sqrt{1/9} \approx 0.333\) (Horizontal)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Distancia Focal (\(c\)):</strong>
+                        $$c = \sqrt{a^2 - b^2} = \sqrt{\frac{1}{4} - \frac{1}{9}} = \sqrt{\frac{9-4}{36}} =
+                        \sqrt{\frac{5}{36}} \approx 0.37$$
+                        Focos en \((0, \pm 0.37)\).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas1" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 2 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 2</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(16(x - 2)^2 + 9(y + 1)^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{(x-2)^2}{\frac{1}{16}} + \frac{(y+1)^2}{\frac{1}{9}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(2, -1)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{9} > \frac{1}{16}\). Vertical.</li>
+                    <li><strong>Semiejes:</strong> \(a = 1/3 \approx 0.333\) (Vert), \(b = 1/4 = 0.25\) (Horiz).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{\frac{1}{9} - \frac{1}{16}} = \sqrt{\frac{16-9}{144}} =
+                        \sqrt{\frac{7}{144}} \approx 0.22\).<br>Focos en \(C \pm c\) (Vertical): \((2, -1 \pm 0.22)\).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas2" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 3 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 3</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(25x^2 + 16y^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{x^2}{\frac{1}{25}} + \frac{y^2}{\frac{1}{16}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(0, 0)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{16} > \frac{1}{25}\). Vertical.</li>
+                    <li><strong>Semiejes:</strong> \(a = 0.25\) (Vert), \(b = 0.2\) (Horiz).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{0.0625 - 0.04} = \sqrt{0.0225} = 0.15\).<br>Focos en \((0,
+                        \pm 0.15)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas3" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 4 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 4</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(4(x + 3)^2 + 25(y - 2)^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{(x+3)^2}{\frac{1}{4}} + \frac{(y-2)^2}{\frac{1}{25}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(-3, 2)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{4} > \frac{1}{25}\). Horizontal.</li>
+                    <li><strong>Semiejes:</strong> \(a = 0.5\) (Horiz), \(b = 0.2\) (Vert).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{0.25 - 0.04} = \sqrt{0.21} \approx 0.458\).<br>Focos en
+                        \((-3 \pm 0.458, 2)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas4" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 5 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 5</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(36x^2 + y^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{x^2}{\frac{1}{36}} + \frac{y^2}{1} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(0, 0)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(1 > \frac{1}{36}\). Vertical.</li>
+                    <li><strong>Semiejes:</strong> \(a = 1\) (Vert), \(b \approx 0.166\) (Horiz).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{1 - \frac{1}{36}} = \sqrt{\frac{35}{36}} \approx
+                        0.986\).<br>Focos en \((0, \pm 0.986)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas5" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 6 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 6</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(49(x - 1)^2 + 9(y + 3)^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{(x-1)^2}{\frac{1}{49}} + \frac{(y+3)^2}{\frac{1}{9}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(1, -3)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{9} > \frac{1}{49}\). Vertical.</li>
+                    <li><strong>Semiejes:</strong> \(a = 1/3 \approx 0.333\) (Vert), \(b = 1/7 \approx 0.142\) (Horiz).
+                    </li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{\frac{1}{9} - \frac{1}{49}} = \sqrt{\frac{40}{441}} \approx
+                        0.301\).<br>Focos en \((1, -3 \pm 0.301)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas6" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 7 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 7</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(1x^2 + 16y^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{x^2}{1} + \frac{y^2}{\frac{1}{16}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(0, 0)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(1 > \frac{1}{16}\). Horizontal.</li>
+                    <li><strong>Semiejes:</strong> \(a = 1\) (Horiz), \(b = 0.25\) (Vert).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{1 - 0.0625} = \sqrt{0.9375} \approx 0.968\).<br>Focos en
+                        \((\pm 0.968, 0)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas7" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 8 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 8</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(9(x - 4)^2 + 4(y - 5)^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{(x-4)^2}{\frac{1}{9}} + \frac{(y-5)^2}{\frac{1}{4}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(4, 5)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{4} > \frac{1}{9}\). Vertical.</li>
+                    <li><strong>Semiejes:</strong> \(a = 0.5\) (Vert), \(b \approx 0.333\) (Horiz).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{\frac{1}{4} - \frac{1}{9}} \approx 0.372\).<br>Focos en
+                        \((4, 5 \pm 0.372)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas8" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 9 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 9</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(x^2 + 4y^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{x^2}{1} + \frac{y^2}{\frac{1}{4}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(0, 0)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(1 > 0.25\). Horizontal.</li>
+                    <li><strong>Semiejes:</strong> \(a = 1\) (Horiz), \(b = 0.5\) (Vert).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{1 - 0.25} = \sqrt{0.75} \approx 0.866\).<br>Focos en \((\pm
+                        0.866, 0)\).</li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas9" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+        <!-- Ejercicio 10 -->
+        <article class="mb-16 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-blue-700 mb-4">Ejercicio 10</h2>
+            <p class="font-semibold mb-4 text-lg">Ecuación: \(25(x + 2)^2 + 16(y + 4)^2 = 1\)</p>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">1. Transformación</h3>
+                <p class="py-2">$$\frac{(x+2)^2}{\frac{1}{25}} + \frac{(y+4)^2}{\frac{1}{16}} = 1$$</p>
+            </div>
+
+            <div class="step-box">
+                <h3 class="font-bold text-slate-900 mb-2">2. Análisis</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Centro:</strong> \(C(-2, -4)\).</li>
+                    <li><strong>Eje Mayor:</strong> \(\frac{1}{16} > \frac{1}{25}\). Vertical.</li>
+                    <li><strong>Semiejes:</strong> \(a = 0.25\) (Vert), \(b = 0.2\) (Horiz).</li>
+                    <li><strong>Focos:</strong> \(c = \sqrt{0.0625 - 0.04} = 0.15\).<br>Focos en \((-2, -4 \pm 0.15)\).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas10" width="400" height="400"></canvas>
+            </div>
+        </article>
+
+    </div>
+
+    <script>
+        const CANVAS_SIZE = 400;
+        const ZOOM_SCALE = 150;
+
+        function drawEllipse(canvasId, h, k, rx, ry) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            const originX = CANVAS_SIZE / 2;
+            const originY = CANVAS_SIZE / 2;
+
+            const worldToCanvas = (x, y) => {
+                return {
+                    cx: originX + (x - h) * ZOOM_SCALE,
+                    cy: originY - (y - k) * ZOOM_SCALE
+                };
+            };
+
+            // 1. GRID
+            ctx.lineWidth = 1;
+            const range = 2;
+            const startX = Math.floor(h - range);
+            const endX = Math.ceil(h + range);
+            const startY = Math.floor(k - range);
+            const endY = Math.ceil(k + range);
+
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.beginPath();
+
+            for (let x = startX; x <= endX; x++) {
+                const p1 = worldToCanvas(x, k - range);
+                ctx.moveTo(p1.cx, 0);
+                ctx.lineTo(p1.cx, CANVAS_SIZE);
+            }
+            for (let y = startY; y <= endY; y++) {
+                const p1 = worldToCanvas(h - range, y);
+                ctx.moveTo(0, p1.cy);
+                ctx.lineTo(CANVAS_SIZE, p1.cy);
+            }
+            ctx.stroke();
+
+            // 2. EJES PRINCIPALES (Si son visibles)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            const axisYPos = worldToCanvas(0, 0).cy; // Donde está el eje X
+            const axisXPos = worldToCanvas(0, 0).cx; // Donde está el eje Y
+
+            const isXAxisVisible = axisYPos >= 0 && axisYPos <= CANVAS_SIZE;
+            const isYAxisVisible = axisXPos >= 0 && axisXPos <= CANVAS_SIZE;
+
+            if (isYAxisVisible) {
+                ctx.moveTo(axisXPos, 0);
+                ctx.lineTo(axisXPos, CANVAS_SIZE);
+            }
+            if (isXAxisVisible) {
+                ctx.moveTo(0, axisYPos);
+                ctx.lineTo(CANVAS_SIZE, axisYPos);
+            }
+            ctx.stroke();
+
+            // 3. ETIQUETAS (Lógica Corregida con fondo para legibilidad)
+            ctx.fillStyle = '#64748b';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Función auxiliar para dibujar texto con fondo
+            function drawTextWithBackground(text, x, y) {
+                const width = ctx.measureText(text).width;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.fillRect(x - width / 2 - 2, y - 6, width + 4, 12);
+                ctx.fillStyle = '#64748b';
+                ctx.fillText(text, x, y);
+            }
+
+            // Etiquetas X
+            for (let x = startX; x <= endX; x++) {
+                const pos = worldToCanvas(x, k);
+                let labelY = isXAxisVisible ? axisYPos + 15 : CANVAS_SIZE - 15;
+                drawTextWithBackground(x.toString(), pos.cx, labelY);
+            }
+
+            // Etiquetas Y
+            ctx.textAlign = 'right';
+            for (let y = startY; y <= endY; y++) {
+                if (y === 0 && isXAxisVisible) continue;
+                const pos = worldToCanvas(h, y);
+                let labelX = isYAxisVisible ? axisXPos - 8 : 20;
+                drawTextWithBackground(y.toString(), labelX, pos.cy);
+            }
+
+            // 4. ELIPSE
+            const centerCanvas = worldToCanvas(h, k);
+            const radiusXCanvas = rx * ZOOM_SCALE;
+            const radiusYCanvas = ry * ZOOM_SCALE;
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 3;
+            ctx.ellipse(centerCanvas.cx, centerCanvas.cy, radiusXCanvas, radiusYCanvas, 0, 0, 2 * Math.PI);
+            ctx.stroke();
+
+            // 5. CENTRO
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.arc(centerCanvas.cx, centerCanvas.cy, 4, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Etiqueta C
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            drawTextWithBackground('C', centerCanvas.cx + 10, centerCanvas.cy - 10);
+
+            // 6. FOCOS (Cálculo y Dibujo)
+            let c = 0;
+            let f1, f2;
+
+            if (rx > ry) { // Horizontal
+                c = Math.sqrt(rx * rx - ry * ry);
+                f1 = worldToCanvas(h - c, k);
+                f2 = worldToCanvas(h + c, k);
+            } else { // Vertical
+                c = Math.sqrt(ry * ry - rx * rx);
+                f1 = worldToCanvas(h, k - c);
+                f2 = worldToCanvas(h, k + c);
+            }
+
+            ctx.fillStyle = '#16a34a'; // Verde
+            ctx.beginPath();
+            ctx.arc(f1.cx, f1.cy, 3, 0, 2 * Math.PI);
+            ctx.arc(f2.cx, f2.cy, 3, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Etiquetas F
+            ctx.font = '10px Arial';
+            drawTextWithBackground('F', f1.cx - 8, f1.cy - 5);
+            drawTextWithBackground('F', f2.cx + 8, f2.cy + 5);
+        }
+
+        window.onload = function () {
+            drawEllipse('canvas1', 0, 0, 1 / 3, 1 / 2);
+            drawEllipse('canvas2', 2, -1, 1 / 4, 1 / 3);
+            drawEllipse('canvas3', 0, 0, 1 / 5, 1 / 4);
+            drawEllipse('canvas4', -3, 2, 1 / 2, 1 / 5);
+            drawEllipse('canvas5', 0, 0, 1 / 6, 1);
+            drawEllipse('canvas6', 1, -3, 1 / 7, 1 / 3);
+            drawEllipse('canvas7', 0, 0, 1, 1 / 4);
+            drawEllipse('canvas8', 4, 5, 1 / 3, 1 / 2);
+            drawEllipse('canvas9', 0, 0, 1, 1 / 2);
+            drawEllipse('canvas10', -2, -4, 1 / 5, 1 / 4);
+        };
+    </script>
+</body>
+
+</html>
